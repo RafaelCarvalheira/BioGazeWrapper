@@ -1,0 +1,19 @@
+# BioGaze Wrapper - Dependências Python
+# Estas dependências devem estar instaladas no ambiente virtual do BioGaze
+
+# Deep Learning
+torch>=2.0.0
+torchvision>=0.15.0
+
+# Computer Vision
+opencv-python>=4.8.0
+ultralytics>=8.0.0
+scikit-image>=0.21.0
+Pillow>=10.0.0
+
+# Face Analysis
+dlib>=19.24.0
+imutils>=0.5.4
+
+# Utilities
+numpy>=1.24.0

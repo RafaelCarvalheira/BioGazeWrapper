@@ -1,0 +1,118 @@
+================================================================================
+BIOGAZE WRAPPER - ESTRUTURA DE ARQUIVOS
+================================================================================
+
+Esta pasta contém um subprojeto AUTOCONTIDO para integração Python.NET do
+BioGaze com aplicações C#.
+
+ESTRUTURA:
+================================================================================
+
+BioGazeWrapper/                      (PASTA PRINCIPAL - relocável)
+│
+├── README.md                         Documentação completa
+├── QUICKSTART.md                     Guia rápido de 3 minutos
+├── ESTRUTURA.txt                     Este arquivo
+│
+├── configurar.bat                    Assistente de configuração
+├── executar.bat                      Script de execução
+│
+├── requirements.txt                  Dependências Python
+├── .gitignore                        Arquivos ignorados pelo Git
+│
+├── wrapper/                          WRAPPER PYTHON
+│   ├── __init__.py                   Pacote Python
+│   └── biogaze_wrapper.py            Wrapper principal (cópia)
+│
+└── CSharpApp/                        APLICAÇÃO C#
+    ├── Program.cs                    Programa principal
+    ├── appsettings.json              Configuração (EDITE AQUI!)
+    ├── appsettings.template.json     Template de configuração
+    ├── AvaliacaoQualidade.ConsoleApp.csproj  Projeto .NET
+    │
+    ├── Services/                     Serviços C#
+    │   └── PythonAvaliacaoService.cs Integração Python.NET
+    │
+    └── Models/                       Modelos de dados
+        └── ResultadoAvaliacao.cs     Modelo de resultado
+
+
+DEPENDÊNCIAS:
+================================================================================
+
+A pasta BioGazeWrapper depende de:
+  - Pasta raiz do BioGaze (geralmente em ../..)
+  - Ambiente virtual do BioGaze (geralmente em ../../.venv)
+  - Módulos Python do BioGaze (detectors, landmarks, etc.)
+
+PATHS CONFIGURADOS:
+================================================================================
+
+appsettings.json usa PATHS RELATIVOS:
+
+  "ScriptPath": "../.."              → aponta para BioGaze/
+  "VirtualEnvPath": "../../.venv"    → aponta para BioGaze/.venv/
+
+E PATHS ABSOLUTOS para:
+
+  "PythonDLL": caminho completo para pythonXX.dll
+  "PastaImagens": caminho para pasta com imagens
+
+
+HIERARQUIA DE PASTAS:
+================================================================================
+
+Localização atual (esperada):
+
+  BioGaze/                          ← Raiz do projeto
+  ├── .venv/                         ← Ambiente virtual Python
+  ├── detectors/                     ← Módulos BioGaze
+  ├── landmarks/
+  ├── ...
+  │
+  └── BioGazeWrapper/                ← ESTA PASTA (relocável)
+      ├── wrapper/
+      │   └── biogaze_wrapper.py     → importa de ../../detectors, etc.
+      │
+      └── CSharpApp/
+          └── bin/Release/net8.0/
+              └── app.exe             → executa daqui
+
+
+COMO USAR:
+================================================================================
+
+1. CONFIGURE:
+   - Execute: configurar.bat
+   - Edite: CSharpApp\appsettings.json
+
+2. EXECUTE:
+   - Execute: executar.bat
+   - OU: cd CSharpApp && dotnet run
+
+3. RESULTADO:
+   - CSV gerado em: CSharpApp\resultados_biogaze.csv
+
+
+RELOCAÇÃO:
+================================================================================
+
+Para mover esta pasta:
+
+1. Dentro do BioGaze (mantém paths relativos):
+   - BioGaze/subpastas/BioGazeWrapper/
+   - Ajuste ScriptPath para "../../.." ou mais
+
+2. Fora do BioGaze:
+   - MeuProjeto/BioGazeWrapper/
+   - Ajuste ScriptPath para caminho absoluto do BioGaze
+
+
+MAIS INFORMAÇÕES:
+================================================================================
+
+Consulte:
+  - README.md        → Documentação completa
+  - QUICKSTART.md    → Guia rápido de início
+
+================================================================================

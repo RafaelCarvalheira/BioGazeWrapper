@@ -1,0 +1,24 @@
+# Build results
+CSharpApp/bin/
+CSharpApp/obj/
+
+# User-specific files
+*.user
+*.suo
+
+# Results
+CSharpApp/*.csv
+CSharpApp/resultados*.csv
+
+# Python cache
+wrapper/__pycache__/
+wrapper/*.pyc
+
+# Temp files
+temp_dll_path.txt
+
+# Visual Studio
+.vs/
+.vscode/
+
+.venv/
